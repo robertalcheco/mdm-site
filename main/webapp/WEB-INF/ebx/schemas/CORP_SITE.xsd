@@ -1,0 +1,2967 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--XML schema generated from EBX(R) DMA instance [reference=CORP_SITE] on Sun Feb 27 16:44:53 CET 2022 by user [admin].-->
+<xs:schema xmlns:osd="urn:ebx-schemas:common_1.0" xmlns:fmt="urn:ebx-schemas:format_1.0" xmlns:ebxbnd="urn:ebx-schemas:binding_1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ebxs="urn:ebx-schemas:session_1.0">
+    <xs:import namespace="urn:ebx-schemas:common_1.0" schemaLocation="http://schema.orchestranetworks.com/common_1.0.xsd"/>
+    <xs:import namespace="urn:ebx-schemas:session_1.0" schemaLocation="http://schema.orchestranetworks.com/session_1.0.xsd"/>
+     <xs:include schemaLocation="urn:ebx:module:mdm-common-web:/WEB-INF/ebx/schemas/CORP_COMMON.xsd"/>
+    <xs:annotation>
+        <xs:appinfo>
+			<osd:extensions class="com.saintgobain.mdm.site.extensions.SiteSchemaExtensions"/>
+            <osd:addon>ebx-addon-mame</osd:addon>
+            <osd:validation/>
+            <osd:inheritance>
+                <dataSetInheritance>none</dataSetInheritance>
+            </osd:inheritance>
+            <ebxbnd:binding targetDirectory="../../mdm-site/mdm-site-lib/src/main/java">
+                <javaPathConstants typeName="com.saintgobain.mdm.site.paths.SitesPaths">
+                    <nodes root="/" relativeToRoot="false"/>
+                </javaPathConstants>
+            </ebxbnd:binding>
+            <osd:replication>
+                <name>CORP_SITE</name>
+                <dataSpace>CORP_SITE</dataSpace>
+                <dataSet>CORP_SITE</dataSet>
+                <refresh>onCommit</refresh>
+                <table>
+                    <path>/root/SITE</path>
+                    <nameInDatabase>CORP_SITE</nameInDatabase>
+                </table>
+                <table>
+                    <path>/root/SITE_SITE_LINK</path>
+                    <nameInDatabase>CORP_SITE_SITE_LINK</nameInDatabase>
+                </table>
+                <table>
+                    <path>/root/SITE_REMOTE_KEY</path>
+                    <nameInDatabase>CORP_SITE_REMOTE_KEY</nameInDatabase>
+                </table>
+                <table>
+                    <path>/root/LOCATION</path>
+                    <nameInDatabase>CORP_LOCATION</nameInDatabase>
+                </table>
+                <table>
+                    <path>/root/SITE_LOCATION</path>
+                    <nameInDatabase>CORP_SITE_LOCATION</nameInDatabase>
+                </table>
+                <table>
+                    <path>/root/SITE_ROLE</path>
+                    <nameInDatabase>CORP_SITE_ROLE</nameInDatabase>
+                </table>
+                <table>
+                    <path>/root/SITE_PARTITION</path>
+                    <nameInDatabase>CORP_SITE_PARTITION</nameInDatabase>
+                </table>
+            </osd:replication>
+        </xs:appinfo>
+    </xs:annotation>
+    <xs:element name="root" osd:access="--">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="SITE" type="SITE" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="SITE_SITE_LINK" type="SITE_SITE_LINK" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="SITE_REMOTE_KEY" type="SITE_REMOTE_KEY" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="SITE_LOCATION" type="SITE_LOCATION" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="LOCATION" type="LOCATION" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="SITE_MAPPING_EDITION" type="SITE_MAPPING_EDITION" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="SITE_ROLE" type="SITE_ROLE" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="SITE_PARTITION" type="SITE_PARTITION"	minOccurs="0" maxOccurs="unbounded" />
+                <xs:element name="SITE_REMOTE_KEY_WORKFLOW" type="SITE_REMOTE_KEY_WORKFLOW"	minOccurs="0" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="LOCATION">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>Location</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                    <primaryKeys>/IDENTIFIER </primaryKeys>
+                   	<historyProfile>ebx-allBranches</historyProfile>
+                    <defaultLabel>${./ADDRESS_1} ${./ADDRESS_2} ${./ZIP_CODE} ${./CITY} ${./COUNTRY}</defaultLabel>
+                    <recordForm osd:class="com.saintgobain.mdm.site.ui.forms.LocationUIForm"/>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.AuditTrailTrigger"/>
+				<osd:trigger class="com.saintgobain.mdm.site.triggers.LocationTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="IDENTIFIER" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Identifier</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:autoIncrement>
+                            <start>100000</start>
+							<disableMaxTableCheck>true</disableMaxTableCheck>
+                        </osd:autoIncrement>
+                        <!--<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.LocationSourceIDConstraint"/>
+						</osd:otherFacets>-->
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:totalDigits value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SITES" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Sites</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:association>
+                            <tableRefInverse>
+                                <fieldToSource>/root/SITE_LOCATION/LOCATION</fieldToSource>
+                            </tableRefInverse>
+                        </osd:association>
+                        <osd:defaultView>
+                            <displayMode>tab</displayMode>
+                            <tabularView>
+                                <column>/SITE_CODE</column>
+                                <column>/SITE_ID</column>
+                                <column>/SITE_SRU</column>
+                                <column>/LOCATION_TYPE</column>
+                                <column>/START_DATE</column>
+                                <column>/END_DATE</column>
+                                <column>/STATUS</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CODE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Code</osd:label>
+                    </xs:documentation>
+<!--                    <xs:appinfo>
+                        <osd:computationRule>
+                            <predicate>concat('AR',./IDENTIFIER)</predicate>
+                        </osd:computationRule>
+                    </xs:appinfo> -->
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="LABEL" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Label</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ADDRESS_1" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 1</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ADDRESS_2" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 2</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ADDRESS_3" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 3</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ZIP_CODE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Zip code</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="CITY" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>City</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="STATE_PROVINCE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>State / Province</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="COUNTRY" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Country</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100006000'</predicate>
+                                </filter>
+                                <display>
+                                    <pattern>${./CODE} - ${./LABEL}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="LONGITUDE" type="xs:decimal" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Longitude</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="LATITUDE" type="xs:decimal" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Latitude</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="SOURCE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SOURCE_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source id</osd:label>
+                    </xs:documentation>
+                    	<xs:appinfo>
+                    		<osd:otherFacets>
+								<osd:constraint class="com.saintgobain.mdm.site.constraints.LocationSourceIDConstraint"/>
+							</osd:otherFacets>
+						</xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="MATCH_STATUS" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Match Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="VALIDATION_STATUS" minOccurs="1" maxOccurs="1" default="100000000|100000744">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Status</osd:label>
+					</xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000000' and ./ID!= '100000898'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SITE">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>Site</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                   <primaryKeys>/IDENTIFIER </primaryKeys>
+                   <historyProfile>ebx-allBranches</historyProfile>
+                    <defaultLabel>${./CODE} - ${./NAME}</defaultLabel>
+                    <recordForm osd:class="com.saintgobain.mdm.site.ui.forms.SiteUIForm"/>
+                    <defaultView>
+                        <toolbars>
+                            <tabularViewTop>CORP_SITE_TABLE_ON_TOP</tabularViewTop>
+                            <tabularViewRow>CORP_SITE_TABLE_ROW</tabularViewRow>
+							<recordTop>CORP_SITE_ROW_TOP</recordTop>
+                        </toolbars>
+                    </defaultView>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.SiteTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="IDENTIFIER" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Identifier</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                    	<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteConstraint"/>
+						</osd:otherFacets>
+                        <osd:autoIncrement>
+                            <start>100000</start>
+							<disableMaxTableCheck>true</disableMaxTableCheck>
+                        </osd:autoIncrement>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <!-- <xs:totalDigits value="6"/> -->
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="CODE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Code</osd:label>
+						<osd:description>Business Code of a Site</osd:description>
+                    </xs:documentation>
+<!--                    <xs:appinfo>
+                        <osd:computationRule>
+                            <predicate>concat('SR',./IDENTIFIER)</predicate>
+                        </osd:computationRule>
+                    </xs:appinfo> -->
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="NAME" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Name</osd:label>
+						<osd:description>Business Name of a Site</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                    	<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteNameConstraint"/>
+						</osd:otherFacets>
+                     </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="NAME_ADDITIONAL_INFO" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Name - Additional Info</osd:label>
+                    </xs:documentation>
+                       <xs:appinfo>
+                    	<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteNameAddInfoConstraint"/>
+						</osd:otherFacets>
+                     </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="20"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SRU_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Magnitude - SRU</osd:label>
+						<osd:description>Current SRU of the Site (8 digits Magnitude code)</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SUB_CONSOLIDATED_SRU_ID" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Magnitude - Sub-Consolidated SRU</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                                <filter>
+                                    <predicate>./ID_DOSMERE = ${../SRU_ID}</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="PAYROLL_COMPANY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Payroll Company</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="BUSINESS_ORGANIZATION" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Business Organization</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                        <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteOrganizationConstraints"/>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/STRUCTURE</tablePath>
+                                <filter>
+									<predicate>./TOP_PARENT='100220'</predicate>
+								</filter>
+                                <display>
+                                    <pattern>${./NAME}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="9"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="IT_ORGANIZATION" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>IT Organization</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                        <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteOrganizationConstraints"/>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/STRUCTURE</tablePath>
+                                <filter>
+									<predicate>./TOP_PARENT='100000'</predicate>
+								</filter>
+                                <display>
+                                    <pattern>${./NAME}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                   <xs:restriction base="xs:string">
+                        <xs:maxLength value="9"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+           <xs:element name="CNY_ID" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Galaxy - Company</osd:label>
+						<osd:description>Current Company that own the Site providing by the SRU linked to the Site (5 digits code such as in Magnitude).&#xd;
+Represent the legal entity code providing by Galaxy</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                        <osd:defaultView>
+                            <hiddenInViews>true</hiddenInViews>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="INTEGRATION_TYPE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Integration type</osd:label>
+						<osd:description>Method of integration Label EN of the SRU into the Saint-Gobain consolidation scope</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_ENTCONSO</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="PARENT_SRU" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Parent SRU</osd:label>
+						<osd:description>SRU that is consolidated the Sub conso SRU. Information given by Magnitude Structure.</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="COUNTRY_GEO" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Country Geo</osd:label>
+						<osd:description>SRU geographical country code</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_PAYS_GEO1</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_CONTINENT" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Continent</osd:label>
+						<osd:description>Continent of the hierarchy Organisation T&amp;G (Transform &amp; Grow). 4th level (most aggregated)</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_CONTINENT</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_REGION" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Region</osd:label>
+						<osd:description>Region of the hierarchy Organisation T&amp;G (Transform &amp; Grow) . 3rd Level</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_REGION</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_CLUSTER" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Cluster</osd:label>
+						<osd:description>Cluster of the hierarchy Organisation T&amp;G (Transform &amp; Grow). 2nd Level</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_CLUSTER</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_COUNTRY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Country</osd:label>
+						<osd:description>Country of the hierarchy T&amp;G (Transform &amp; Grow) organisation. 1st level (the finest). This code can be different from the geographical country code. In particular: all SRUs of HPS have the TGPAYS code="TGSHP"; all SRUs of the CSG holding have the TGPAYS code="TGHLD"; some SRUs have a TGPAYS code which is actually a grouping of several countries (e.g. "TGWBAL" for "Baltic countries")</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_PAYS</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_ACTIVITY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Activity</osd:label>
+						<osd:description>Activity of the Business hierarchy. 5th level (most aggregated)</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_ACT</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_BRANCH" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Branch</osd:label>
+						<osd:description>Branch of the Business hierarchy. 4th Level</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_BRA</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_BUSINESS_GROUPING" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Business grouping</osd:label>
+						<osd:description>Grouping of businesses in the Business hierarchy. 3rd Level</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_RGMET</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_BUSINESS" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Business</osd:label>
+						<osd:description>Business hierarchy Business. 2nd Level</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_MET</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="T_G_SEGMENT" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>T&amp;G Segment</osd:label>
+						<osd:description>Segment of the Business hierarchy. 1st Level (finest).</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_TG_SEG</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="NATIONAL_IDENTIFIER" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>National identifier</osd:label>
+						<osd:description>National identifier is a code that could be called Siret for french Sites. It represents an establishment of a Company.</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="55"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="TYPE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Type</osd:label>
+						<osd:description>The Type represents the Main activity of the Site (for example : Plant, Outlet or Warehouse,etc...)</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100005000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="CRITICALITY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Criticality</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+							<!--<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteCriticalityConstraint"/>-->
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011003'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+             <xs:element name="OWNERSHIP" minOccurs="1" maxOccurs="1" default="100011018|100000944">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Ownership</osd:label>
+					</xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011018'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="IT_INTEGRATION_STATUS" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>IT Integration Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011006'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="END_OF_TSA" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End of TSA</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="DATA_ROOM" type="xs:boolean" minOccurs="0" maxOccurs="1"  default="false">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Data Room</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="OCCUPANCY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Occupancy Status</osd:label>
+						<osd:description>Occupancy status of the SRU entity owner of the site with 3 possible values : &#xd;
+- "Owner"&#xd;
+- "Tenant"&#xd;
+- Empty</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100007000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="START_DATE" type="xs:date" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Start date</osd:label>
+						<osd:description>Date reported when Saint-Gobain starts to have business assets or employees on site.</osd:description>
+                    </xs:documentation>
+                     <xs:appinfo>
+						<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteDateConstraint"/>
+						</osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="END_DATE" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End date</osd:label>
+						<osd:description>For Master Sites covered by the Group insurance program, it's the date on which the location will no longer need to be covered by the PDBI insurance program because it will be definitively closed (sale [closing date] or end of lease [date of return of the key to the owner]).</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="HEADCOUNT" type="xs:boolean" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Headcount</osd:label>
+						<osd:description>Are there SG Employee workng on that Site. Information given by SmartR. Populate by True if headcount is over 0, else by False.</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="HEADCOUNT_RANGE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Headcount Range</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011005'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="MASTER" type="xs:boolean" minOccurs="1" maxOccurs="1"  default="true">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Master</osd:label>
+						<osd:description>Define if the Site, could be declare on the same place for the same SRU, by exception, if there is a different activity or brand on the same location, in that case, the second site is non master and must by linked to a master site)</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="LOCATION" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Location</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/LOCATION</tablePath>
+                                 <display>
+                                    <pattern>${./CODE}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="6"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="ADDRESS_1" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 1</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ADDRESS_2" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 2</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ADDRESS_3" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 3</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="CITY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>City</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="COUNTRY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Country</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100006000'</predicate>
+                                </filter>
+                                <display>
+                                    <pattern>${./CODE} - ${./LABEL}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="ZIP_CODE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Zip code</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="STATE_PROVINCE" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>State / Province</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="LONGITUDE" type="xs:decimal" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Longitude</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="LATITUDE" type="xs:decimal" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Latitude</osd:label>
+						<osd:description>Main address of the Site</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="TARGET_SITES" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Has link to:</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:association>
+                            <tableRefInverse>
+                                <fieldToSource>/root/SITE_SITE_LINK/TARGET</fieldToSource>
+                            </tableRefInverse>
+                        </osd:association>
+                        <osd:defaultView>
+                            <displayMode>tab</displayMode>
+                            <tabularView>
+                                <column>/SOURCE</column>
+                                <column>/TYPE</column>
+                                <column>/TARGET</column>
+                                <column>/START_DATE</column>
+                                <column>/END_DATE</column>
+                                <column>/STATUS</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="SOURCE_SITES" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Has link from:</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:association>
+                            <tableRefInverse>
+                                <fieldToSource>/root/SITE_SITE_LINK/SOURCE</fieldToSource>
+                            </tableRefInverse>
+                        </osd:association>
+                        <osd:defaultView>
+                            <displayMode>tab</displayMode>
+                            <tabularView>
+                                <column>/SOURCE</column>
+                                <column>/TYPE</column>
+                                <column>/TARGET</column>
+                                <column>/START_DATE</column>
+                                <column>/END_DATE</column>
+                                <column>/STATUS</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+			<xs:element name="REMOTE_KEYS" type="xs:string" minOccurs="0" maxOccurs="0">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>External Ids:</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+						<osd:association>
+							<tableRefInverse>
+								<fieldToSource>/root/SITE_REMOTE_KEY/SITE</fieldToSource>
+							</tableRefInverse>
+						</osd:association>
+                        <osd:defaultView>
+                            <displayMode>tab</displayMode>
+                            <tabularView>
+                                <column>/SYSTEM</column>
+                                <column>/REMOTE_KEY</column>
+                                <column>/START_DATE</column>
+                                <column>/END_DATE</column>
+                                <column>/STATUS</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+					</xs:appinfo>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SITE_PARTITION" type="xs:string" minOccurs="0" maxOccurs="0">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Site Partition</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+						<osd:association>
+							<tableRefInverse>
+								<fieldToSource>/root/SITE_PARTITION/SITE</fieldToSource>
+							</tableRefInverse>
+						</osd:association>
+                        <osd:defaultView>
+                            <displayMode>tab</displayMode>
+                            <tabularView>
+                                <column>/CODE</column>
+                                <column>/NAME</column>
+                                <column>/TYPE</column>
+                                <column>/START_DATE</column>
+                                <column>/END_DATE</column>
+                                <column>/STATUS</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+					</xs:appinfo>
+				</xs:annotation>
+			</xs:element>
+            <xs:element name="LOCATIONS" type="xs:string" minOccurs="1" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Locations:</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:association>
+                            <tableRefInverse>
+                                <fieldToSource>/root/SITE_LOCATION/SITE_ID</fieldToSource>
+                            </tableRefInverse>
+                        </osd:association>
+                        <osd:defaultView>
+                            <displayMode>inline</displayMode>
+                            <tabularView>
+                                <column>/LOCATION</column>
+                                <column>/LOCATION_TYPE</column>
+                                <column>/ADDRESS_1</column>
+                                <column>/ZIP_CODE</column>
+                                <column>/CITY</column>
+                                <column>/STATE_PROVINCE</column>
+                                <column>/COUNTRY</column>
+                                <column>/LONGITUDE</column>
+                                <column>/LATITUDE</column>
+                                <column>/START_DATE</column>
+                                <column>/END_DATE</column>
+                                <column>/STATUS</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="HAS_LOCATION" type="xs:boolean" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Has location</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function class="com.saintgobain.mdm.site.functions.IsAssociationFieldNotEmptyValueFunction">
+                            <associationFieldPath>./LOCATIONS</associationFieldPath>
+                        </osd:function>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="SOURCE" minOccurs="1" maxOccurs="1" default="100000001|100000258">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source</osd:label>
+						<osd:description>Application wich initiate the creation of the Site. Can be Webrisk if the Site was firstly created on Risk &amp; Insurance side or EBX if  the Site has been created in the MDM.</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SOURCE_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source id</osd:label>
+						<osd:description>Identifier of the Site in the application tha initiate its creation, tachnical id in the MDM EBX if it has been directly created there or Webrisk Code if it has been created by the Risk team.</osd:description>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="BUSINESS_DOMAIN" minOccurs="1" maxOccurs="1"> 
+				<xs:annotation> 
+					<xs:documentation xml:lang="en-US"> 
+						<osd:label>Business Domain</osd:label> 
+					</xs:documentation> 
+					<xs:appinfo> 
+						<osd:replication disable="true" /> 
+						<osd:history disable="true" /> 
+						<osd:otherFacets> 
+							<osd:tableRef> 
+								<container>ebx-directory</container> 
+								<branch>ebx-directory</branch> 
+								<tablePath>/directory/roles</tablePath> 
+                                <filter>
+                                    <predicate>matches(./name, '.+SITE.+TEAM')</predicate>
+                                </filter>
+							</osd:tableRef> 
+						</osd:otherFacets> 
+						<osd:defaultView> 
+							<widget> 
+								<comboBox/> 
+							</widget> 
+						</osd:defaultView> 
+					</xs:appinfo> 
+				</xs:annotation> 
+				<xs:simpleType> 
+					<xs:restriction base="xs:string"> 
+						<xs:maxLength value="100"/> 
+					</xs:restriction> 
+				</xs:simpleType> 
+			</xs:element>
+            <xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Status</osd:label>
+						<osd:description>Define if the site is considered as active or not.</osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100003000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="VALIDATION_STATUS" minOccurs="1" maxOccurs="1" default="100000000|100000743">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Status</osd:label>
+						<osd:description>A Site can be submitted and Waiting for a business Approval or Rejected in case of it's a duplicate or a mistake. Be carefull if you would like to use a non Certified Site. </osd:description>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000000' and ./ID!= '100000898'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteValidationConstraint"/>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="VALIDATION_DATE" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Date</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <!--<osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widgets.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView>-->
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="VALIDATION_COMMENT" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Comment</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+<!--                        <osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widgets.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView> -->
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="1000"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="MATCH_STATUS" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Match Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteMatchStatusConstraint"/>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="MATCH_DATE" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Match Date</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <!--<osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widgets.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView>-->
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="REPLACED_BY" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Replaced by</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                            </osd:tableRef>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteReplacedByConstraint"/>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="MATCH_COMMENT" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Match Comment</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+<!--                        <osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widgets.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView> -->
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="1000"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SITE_CONTACT" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Site Contacts</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:association>
+                            <tableRefInverse>
+                                <fieldToSource>/root/SITE_ROLE/SITE</fieldToSource>
+                            </tableRefInverse>
+                            <filter>
+								<predicate>./STATUS = '100003000|100000000'</predicate>
+							</filter>
+                        </osd:association>
+                        <osd:defaultView>
+                            <displayMode>tab</displayMode>
+                            <tabularView>
+                                <column>/ROLE</column>
+                                <column>/WORKER</column>
+                                <initialQueryEnabled>true</initialQueryEnabled>
+                            </tabularView>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="LOCAL_IT_DL" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Local IT DL</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SITE_LOCATION">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>Site/Location</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+					<primaryKeys>/IDENTIFIER</primaryKeys>
+                    <!--<primaryKeys>/SITE_ID /LOCATION /LOCATION_TYPE /START_DATE </primaryKeys>-->
+                   <historyProfile>ebx-allBranches</historyProfile>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.SiteLocationTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+			<xs:element name="IDENTIFIER" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Identifier</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:autoIncrement>
+                            <start>100000</start>
+							<disableMaxTableCheck>true</disableMaxTableCheck>
+                        </osd:autoIncrement>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:totalDigits value="6"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SITE_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Site</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                                <display>
+                                    <pattern>${./CODE} - ${./NAME}</pattern>
+                                </display>
+                            </osd:tableRef>
+<!--                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteBR015Constraint"/>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteBR016Constraint"/> -->
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="LOCATION" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Location</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/LOCATION</tablePath>
+                                <display>
+                                    <pattern>${./CODE} - ${./LABEL}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="6"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="LOCATION_TYPE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Location type</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100009000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="START_DATE" type="xs:date" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Start date</osd:label>
+                    </xs:documentation>
+                     <xs:appinfo>
+						<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteLocationDateConstraint"/>
+						</osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="END_DATE" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End date</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100003000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SOURCE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SOURCE_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source id</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+						<osd:otherFacets>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SitLocationSrcIDConstraint"/>
+                        </osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>            
+            <xs:element name="SITE_CODE" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Site code</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../SITE_ID/CODE"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="SITE_SRU" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Site SRU</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../SITE_ID/SRU_ID"/>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <display>
+                                    <pattern>${./NAME} - ${./SDESC1}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ADDRESS_1" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Address 1</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/ADDRESS_1"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ZIP_CODE" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Zip code</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/ZIP_CODE"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CITY" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>City</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/CITY"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="STATE_PROVINCE" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>State / Province</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/STATE_PROVINCE"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="COUNTRY" type="xs:string" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Country</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/COUNTRY"/>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <display>
+                                    <pattern>${./CODE} - ${./LABEL}</pattern>
+                                </display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="LONGITUDE" type="xs:decimal" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Longitude</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/LONGITUDE"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="LATITUDE" type="xs:decimal" minOccurs="0" maxOccurs="0">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Latitude</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:function linkedField="../LOCATION/LATITUDE"/>
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SRU_SITE_MAPPING">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>SRU/Site Mapping</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                    <primaryKeys>/SITE_ID /SRU_ID /START_DATE </primaryKeys>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.AuditTrailTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="SITE_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Site identifier</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SRU_ID" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>SRU ID</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_ORGANIZATION</container>
+                                <branch>CORP_ORGANIZATION</branch>
+                                <tablePath>/root/SFC_SRU</tablePath>
+                                <filter>
+                                    <predicate>./ACTIVE=true</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="START_DATE" type="xs:date" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Start date</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="END_DATE" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End date</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100003000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SITE_SITE_LINK">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>Site/Site</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                    <primaryKeys>/SOURCE /TYPE /TARGET </primaryKeys>
+                   <historyProfile>ebx-allBranches</historyProfile>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.SiteSiteLinkTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="SOURCE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="TYPE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Type</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100008000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="TARGET" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Target</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteSiteLinkTarget"/>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="START_DATE" type="xs:date" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Start date</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+						<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteSiteDateConstraint"/>
+						</osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="END_DATE" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End date</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100003000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SITE_REMOTE_KEY">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>External Site Ids</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                	<recordForm osd:class="com.saintgobain.mdm.site.ui.forms.SiteRemoteKeyUI"/>
+                    <primaryKeys>/SITE /SYSTEM /REMOTE_KEY </primaryKeys>
+                   <historyProfile>ebx-allBranches</historyProfile>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.SiteRemoteKeyMappingTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="SITE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>MDM Site</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SYSTEM" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>System</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteRKSystemMappingConstraint"/>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="REMOTE_KEY" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>External Site Id</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+						<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteRemoteKeyConstraint"/>
+						</osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="255"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="START_DATE" type="xs:date" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Start date</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+						<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteRemoteKeyDateConstraint"/>
+						</osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="END_DATE" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End date</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100003000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="VALIDATION_STATUS" minOccurs="1" maxOccurs="1" default="100000000|100000743">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000000' and ./ID!='100000898'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                            <osd:constraint class="com.saintgobain.mdm.site.constraints.SiteRKValidationConstraint"/>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="VALIDATION_DATE" type="xs:dateTime" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Date</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <!--<osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widgets.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView>-->
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="VALIDATION_COMMENT" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Validation Comment</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+<!--                        <osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widgets.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView> -->
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="1000"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ERROR_WF" type="xs:boolean" minOccurs="0" maxOccurs="1"  default="false">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Error In Workflow?</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SITE_MAPPING_EDITION">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>Site - Mapping edition</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                    <primaryKeys>/BUSINESS_DOMAIN </primaryKeys>
+                    <defaultLabel>${./BUSINESS_DOMAIN}</defaultLabel>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.AuditTrailTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="BUSINESS_DOMAIN" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Business Domain</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>ebx-directory</container>
+                                <branch>ebx-directory</branch>
+                                <tablePath>/directory/roles</tablePath>
+                                <!--<filter>
+                                    <predicate>matches(./name, '.+SITE.+TEAM')</predicate>
+                                </filter>-->
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                        <osd:defaultView>
+                            <widget>
+                                <comboBox/>
+                            </widget>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="100"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SYSTEMS" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Systems</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST = '100000001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                        <osd:defaultView>
+                            <widget>
+                                <comboBox/>
+                            </widget>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string"/>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ROLES" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Roles</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST = '100011004'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                        <osd:defaultView>
+                            <widget>
+                                <comboBox/>
+                            </widget>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string"/>
+                </xs:simpleType>
+            </xs:element>
+			<xs:element name="LINKS" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Links</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST = '100008000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                        <osd:defaultView>
+                            <widget>
+                                <comboBox/>
+                            </widget>
+                        </osd:defaultView>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string"/>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SITE_ROLE">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">
+                <osd:label>Site Role</osd:label>
+            </xs:documentation>
+            <xs:appinfo>
+                <osd:table>
+                    <recordForm osd:class="com.saintgobain.mdm.site.ui.forms.SiteRoleUI"/>
+                    <primaryKeys>/IDENTIFIER</primaryKeys>
+                    <defaultLabel>${./SITE}</defaultLabel>
+                   <historyProfile>ebx-allBranches</historyProfile>
+                </osd:table>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.SitesSiteRoleTrigger"/>
+                <osd:trigger class="com.saintgobain.mdm.site.triggers.AuditTrailTrigger"/>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+			<xs:element name="IDENTIFIER" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Identifier</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:autoIncrement>
+                            <start>100000</start>
+                        </osd:autoIncrement>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:totalDigits value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SITE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Site</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <tablePath>/root/SITE</tablePath>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="8"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="ROLE" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Role</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100011004'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="WORKER" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Worker</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_WORKER</container>
+                                <branch>CORP_WORKER</branch>
+                                <tablePath>/root/WORKER</tablePath>
+                                <display>
+									<pattern>${./FIRST_NAME} - ${./LAST_NAME}</pattern>
+								</display>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="START_DATE" type="xs:date" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Start date</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+						<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteSiteRoleDateConstraint"/>
+						</osd:otherFacets>
+					</xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="END_DATE" type="xs:date" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>End date</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Status</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100003000'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>           
+            <xs:element name="SOURCE" minOccurs="1" maxOccurs="1" default="100000001|100000258">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source</osd:label>
+                    </xs:documentation>
+                    <xs:appinfo>
+                        <osd:otherFacets>
+                            <osd:tableRef>
+                                <container>CORP_REFERENCE_DATA</container>
+                                <branch>CORP_REFERENCE_DATA</branch>
+                                <tablePath>/root/VALUE</tablePath>
+                                <filter>
+                                    <predicate>./LIST='100000001'</predicate>
+                                </filter>
+                            </osd:tableRef>
+                        </osd:otherFacets>
+                    </xs:appinfo>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="19"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="SOURCE_ID" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Source id</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="50"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>           
+            <xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">
+                        <osd:label>Audit trail</osd:label>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+     </xs:complexType>
+     <xs:complexType name="SITE_PARTITION">
+		<xs:annotation>
+			<xs:documentation xml:lang="en-US">
+				<osd:label>Site Partition</osd:label>
+			</xs:documentation>
+			<xs:appinfo>
+				<osd:table>
+					<recordForm osd:class="com.saintgobain.mdm.site.ui.forms.SitePartitionUIForm"/>
+                    <primaryKeys>/CODE </primaryKeys>
+					<historyProfile>ebx-allBranches</historyProfile>
+				</osd:table>
+				<osd:trigger class="com.saintgobain.mdm.site.triggers.SitePartitionTrigger" />
+			</xs:appinfo>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="SITE" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Site</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+						<osd:otherFacets>
+							<osd:tableRef>
+								<tablePath>/root/SITE</tablePath>
+							</osd:tableRef>
+						</osd:otherFacets>
+					</xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="8" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="CODE" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Code</osd:label>
+					</xs:documentation>
+					  <xs:appinfo>
+                        <osd:defaultView>
+                            <widget osd:class="com.saintgobain.mdm.site.ui.widget.ReadOnlyWidgetFactory"/>
+                        </osd:defaultView>
+                    </xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="NAME" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Name</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+					</xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="TYPE" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Type</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+						<osd:otherFacets>
+							<osd:tableRef>
+								<container>CORP_REFERENCE_DATA</container>
+								<branch>CORP_REFERENCE_DATA</branch>
+								<tablePath>/root/VALUE</tablePath>
+								<filter>
+									<predicate>./LIST='100011015'</predicate>
+								</filter>
+							</osd:tableRef>
+						</osd:otherFacets>
+					</xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="19" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="START_DATE" type="xs:date" minOccurs="1"
+				maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Start date</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+					</xs:appinfo>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="END_DATE" type="xs:date" minOccurs="0"
+				maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>End date</osd:label>
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="STATUS" minOccurs="1" maxOccurs="1" default="100003000|100000000">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Status</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+						<osd:otherFacets>
+							<osd:tableRef>
+								<container>CORP_REFERENCE_DATA</container>
+								<branch>CORP_REFERENCE_DATA</branch>
+								<tablePath>/root/VALUE</tablePath>
+								<filter>
+									<predicate>./LIST='100003000'</predicate>
+								</filter>
+							</osd:tableRef>
+						</osd:otherFacets>
+					</xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="19" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1"
+				maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Audit trail</osd:label>
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SITE_REMOTE_KEY_WORKFLOW">
+		<xs:annotation>
+			<xs:documentation xml:lang="en-US">
+				<osd:label>Site Remote Key Workflow</osd:label>
+			</xs:documentation>
+			<xs:appinfo>
+				<osd:table>
+                    <primaryKeys>/SITE_CODE /SYSTEM /EXTERNAL_ID</primaryKeys>
+					<historyProfile>ebx-allBranches</historyProfile>
+				</osd:table>
+			</xs:appinfo>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="SITE_CODE" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Site Code</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+                    	<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteRemoteKeyWorkflowSiteConstraint"/>
+						</osd:otherFacets>
+                     </xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="8" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="SYSTEM" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>System</osd:label>
+					</xs:documentation>
+					<xs:appinfo>
+                    	<osd:otherFacets>
+							<osd:constraint class="com.saintgobain.mdm.site.constraints.SiteRemoteKeyWorkflowSystemConstraint"/>
+						</osd:otherFacets>
+                     </xs:appinfo>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="50" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="EXTERNAL_ID" minOccurs="1" maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>External Site Id</osd:label>
+					</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="255" />
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AUDIT_TRAIL" type="AUDIT_TRAIL" minOccurs="1"
+				maxOccurs="1">
+				<xs:annotation>
+					<xs:documentation xml:lang="en-US">
+						<osd:label>Audit trail</osd:label>
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

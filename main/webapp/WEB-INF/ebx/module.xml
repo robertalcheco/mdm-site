@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<module xmlns="urn:ebx-schemas:module_2.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ebx-schemas:module_2.4 http://schema.orchestranetworks.com/module_2.4.xsd">
+	<name>mdm-site-web</name>
+	<publicPath>mdm-site-web</publicPath>
+		<beans>    
+        <bean className="com.saintgobain.mdm.site.workflow.scripttasks.CreateSiteScriptTask">  
+			<documentation xml:lang="en-US">
+                <label>Create a site</label>
+                <description>
+                    This script creates a site record
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="sruId" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Sru Id</label>
+                        <description>
+                            Sru Identifier.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="recordXpath" output="true">
+                    <documentation xml:lang="en-US">
+                        <label>RecordXPath</label>
+                        <description>
+                            RecordXPath of newly created site record.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="siteRecordId" output="true">
+                    <documentation xml:lang="en-US">
+                        <label>SiteRecordId</label>
+                        <description>
+                            Identifier of newly created site record.
+                        </description>
+                    </documentation>
+                </property>
+            </properties>
+		</bean>
+		 <bean className="com.saintgobain.mdm.site.workflow.scripttasks.CreateSiteLinkScriptTask">  
+			<documentation xml:lang="en-US">
+                <label>Create a site link</label>
+                <description>
+                    This script creates a site link record
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="masterRecordId" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Master Record Id</label>
+                        <description>
+                            Identifier of master record.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="siteRecordId" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>SiteRecordId</label>
+                        <description>
+                            Identifier of newly created site record.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="recordXpath" output="true">
+                    <documentation xml:lang="en-US">
+                        <label>RecordXPath</label>
+                        <description>
+                            RecordXPath of newly created site record.
+                        </description>
+                    </documentation>
+                </property>
+            </properties>
+		</bean>
+		<bean className="com.saintgobain.mdm.site.workflow.scripttasks.CleanUpSiteWorkflowTable">  
+			<documentation xml:lang="en-US">
+                <label>Clean Up Site Remote Workflow Table</label>
+                <description>
+                    Delete all records of Site Remote Workflow Table
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>             
+            </properties>
+		</bean>
+		<bean className="com.saintgobain.mdm.site.workflow.scripttasks.CleanUpRemoteKeyTable">  
+			<documentation xml:lang="en-US">
+                <label>Reset Iserror field to false</label>
+                <description>
+                    Update IsError fields value to false
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>             
+            </properties>
+		</bean>
+		<bean className="com.saintgobain.mdm.site.workflow.scripttasks.SiteMappingIntitInActivationCheckScriptTask">  
+			<documentation xml:lang="en-US">
+                <label>Check for Site Mapping InActivation</label>
+                <description>
+                    This script does a check for InActivation
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>
+                <property name="isInActivationRequested" output="true">
+                    <documentation xml:lang="en-US">
+                        <label>Is Site Inactivation</label>
+                        <description>
+                            Is Site Inactivation.
+                        </description>
+                    </documentation>
+                </property>
+            </properties>
+		</bean>
+		<bean className="com.saintgobain.mdm.site.workflow.scripttasks.GenerateInActivationScriptTask">  
+			<documentation xml:lang="en-US">
+                <label>Generate InActivation</label>
+                <description>
+                    Set End Date to previous date for Remote Keys
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>             
+            </properties>
+		</bean>
+		<bean className="com.saintgobain.mdm.site.workflow.scripttasks.S11GenerateNewMappingsScriptTask">  
+			<documentation xml:lang="en-US">
+                <label>Generate New Mappings</label>
+                <description>
+                    Generate New Mappings
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>             
+            </properties>
+		</bean>
+		<bean className="com.saintgobain.mdm.site.workflow.scripttasks.Q12IsSiteMappingInitInErrors">  
+			<documentation xml:lang="en-US">
+                <label>Check for Errors</label>
+                <description>
+                    The system checks if there is any record in error in "SITE_REMOTE_KEY" table, only on created/updated records
+                </description>
+            </documentation>
+            <properties>
+                <property name="dataSpace" input="true">
+                    <documentation xml:lang="en-US">
+                        <label>Dataspace</label>
+                        <description>
+                            Dataspace name.
+                        </description>
+                    </documentation>
+                </property>    
+                <property name="listOfErrorRecord" output="true">
+                    <documentation xml:lang="en-US">
+                        <label>List or Error Records</label>
+                        <description>
+                            IList or Error Records.
+                        </description>
+                    </documentation>
+                </property>         
+                <property name="isErrors" output="true">
+                    <documentation xml:lang="en-US">
+                        <label>Is Errors</label>
+                        <description>
+                            Is errors?
+                        </description>
+                    </documentation>
+                </property>   
+            </properties>
+		</bean>
+	</beans>
+</module>
